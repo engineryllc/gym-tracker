@@ -23,11 +23,6 @@ export default function TalkToFitAnimation({ exercise, sex = 'male', compact = f
           className="talktofit-animation-image"
         />
       )}
-      {viewerUrl && (
-        <a href={viewerUrl} target="_blank" rel="noreferrer" className="talktofit-animation-link">
-          TalktoFit · open player ↗
-        </a>
-      )}
     </div>
   )
 }

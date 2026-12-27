@@ -30,51 +30,6 @@ export default function ExerciseCard({
     setRestSeconds(config?.rest_seconds || 90)
   }, [exercise?.id, config?.rest_seconds])
 
-  // Check if exercise already completed today
-  useEffect(() => {
-    if (!exercise?.id || !userId || !config) return
-
-    const checkTodayCompletion = async () => {
-      const today = new Date().toISOString().split('T')[0]
-      const { data: todaysLogs } = await supabase
-        .from('workout_logs')
-        .select('set_number, reps_completed, weight_used')
-        .eq('user_id', userId)
-        .eq('exercise_id', exercise.id)
-        .gte('logged_at', today)
-
-      if (!todaysLogs || todaysLogs.length === 0) return
-
-      // Calculate expected set count
-      const expectedSetCount = config.is_main_lift && mainLiftProgress
-        ? getMainLiftSets(mainLiftProgress.one_rep_max, mainLiftProgress.cycle_week || 1).length
-        : config.sets || 3
-
-      const completedSetCount = todaysLogs.length
-
-      // If all sets are already logged today, auto-complete
-      if (completedSetCount >= expectedSetCount && expectedSetCount > 0) {
-        setCompletedSets(todaysLogs.map(log => ({
-          setNumber: log.set_number,
-          repsCompleted: log.reps_completed,
-          weightUsed: log.weight_used,
-        })))
-        setAllDone(true)
-        // Auto-skip to next exercise
-        setTimeout(() => onExerciseComplete(), 300)
-      } else if (completedSetCount > 0) {
-        // Partially completed - populate the completed sets
-        setCompletedSets(todaysLogs.map(log => ({
-          setNumber: log.set_number,
-          repsCompleted: log.reps_completed,
-          weightUsed: log.weight_used,
-        })))
-      }
-    }
-
-    checkTodayCompletion()
-  }, [exercise?.id, userId, config, mainLiftProgress])
-
   const isMainLift = config?.is_main_lift && mainLiftProgress
   const cycleWeek = mainLiftProgress?.cycle_week || 1
   const sets = isMainLift

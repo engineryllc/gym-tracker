@@ -163,10 +163,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 .instruction-img { width: 100%; height: 100%; object-fit: contain; max-height: 280px; }
 .talktofit-animation { position: relative; flex: 1; min-width: 0; min-height: 220px; width: 100%; height: 100%; overflow: hidden; background: #f4f6f8; border-radius: 6px; }
 .talktofit-animation.compact { flex: none; height: 220px; min-height: 220px; }
-.talktofit-animation iframe { position: absolute; top: calc(50% - 230px); left: calc(50% - 550px); width: 800px; height: 600px; border: 0; }
+.talktofit-animation iframe { position: absolute; top: 77px; left: -300px; width: 1200px; height: 900px; border: 0; }
+.talktofit-animation.compact iframe { top: 66px; height: 500px; }
 .talktofit-animation-image { width: 100%; height: 100%; object-fit: contain; }
-.talktofit-animation-link { position: absolute; right: 8px; bottom: 8px; z-index: 1; padding: 5px 8px; border-radius: 5px; background: rgba(255,255,255,0.9); color: #17202b; font: 10px/1.2 var(--font-mono); text-decoration: none; }
-.talktofit-animation-link:hover { color: #17202b; background: #fff; }
 .instruction-no-media { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text-dim); }
 .instruction-no-media-icon { font-size: 36px; }
 .instruction-no-media-text { font-size: 12px; letter-spacing: 0.1em; }
