@@ -12,9 +12,13 @@ create table exercises (
   name text not null,
   default_tempo text,
   media_url text,
+  talktofit_id text,
   cue_text text,
   created_at timestamptz default now()
 );
+
+-- Apply this migration to existing databases to enable TalktoFit mappings.
+alter table exercises add column if not exists talktofit_id text;
 
 -- Schedules (user + day + ordered exercises)
 create table schedules (

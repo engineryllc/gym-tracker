@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { supabase } from '../supabase'
 import SetRow from './SetRow'
 import RestTimer from './RestTimer'
+import TalkToFitAnimation from './TalkToFitAnimation'
 
-export default function SupersetCard({ exercises, userId, onExerciseComplete }) {
+export default function SupersetCard({ exercises, userId, animationSex, onExerciseComplete }) {
   const [currentSet, setCurrentSet] = useState(0)
   const [completed, setCompleted] = useState({})
   const [restTime, setRestTime] = useState(null)
@@ -89,6 +90,9 @@ export default function SupersetCard({ exercises, userId, onExerciseComplete }) 
               return (
                 <div key={exercise.id} className="superset-row">
                   <div className="superset-exercise-name">{exercise.name}</div>
+                  {(exercise.talktofit_id || exercise.media_url) && (
+                    <TalkToFitAnimation exercise={exercise} sex={animationSex} compact />
+                  )}
                   <SetRow
                     setNum={currentSet + 1}
                     targetWeight={prevWeight}

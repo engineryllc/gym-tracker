@@ -1,4 +1,6 @@
-export default function InstructionPanel({ exercise, nextExercise, onShowNext, showingNext }) {
+import TalkToFitAnimation from './TalkToFitAnimation'
+
+export default function InstructionPanel({ exercise, nextExercise, onShowNext, showingNext, animationSex }) {
   const displayed = showingNext ? nextExercise : exercise
 
   if (!displayed) return (
@@ -18,12 +20,8 @@ export default function InstructionPanel({ exercise, nextExercise, onShowNext, s
       </div>
 
       <div className="instruction-media">
-        {displayed.media_url ? (
-          <img
-            src={displayed.media_url}
-            alt={displayed.name}
-            className="instruction-img"
-          />
+        {displayed.talktofit_id || displayed.media_url ? (
+          <TalkToFitAnimation exercise={displayed} sex={animationSex} />
         ) : (
           <div className="instruction-no-media">
             <div className="instruction-no-media-icon">📷</div>

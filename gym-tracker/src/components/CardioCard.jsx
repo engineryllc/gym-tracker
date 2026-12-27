@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../supabase'
+import TalkToFitAnimation from './TalkToFitAnimation'
 
 export default function CardioCard({
   exercise,
@@ -8,6 +9,7 @@ export default function CardioCard({
   nextExerciseName,
   onExerciseComplete,
   userId,
+  animationSex,
 }) {
   const [duration, setDuration] = useState(previousLog?.duration_minutes || '')
   const [distance, setDistance] = useState(previousLog?.distance || '')
@@ -58,6 +60,10 @@ export default function CardioCard({
       {/* Cues */}
       {exercise?.cue_text && (
         <div className="card-cues">{exercise.cue_text}</div>
+      )}
+
+      {(exercise?.talktofit_id || exercise?.media_url) && (
+        <TalkToFitAnimation exercise={exercise} sex={animationSex} compact />
       )}
 
       {/* Cardio form */}

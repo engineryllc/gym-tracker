@@ -187,6 +187,7 @@ export default function WorkoutColumn({ userId, userName, soloInstructionMode })
   const prevCardioLog = previousCardioLogs[currentExercise?.id] || null
   const isCardio = config?.exercise_type === 'cardio'
   const isSuperset = currentScheduleItem?.superset_id
+  const animationSex = userName.toLowerCase() === 'ali' ? 'female' : 'male'
 
   // If part of a superset, get all exercises in the superset
   const supersetExercises = isSuperset 
@@ -195,6 +196,8 @@ export default function WorkoutColumn({ userId, userName, soloInstructionMode })
         .map(s => ({
           id: s.exercises.id,
           name: s.exercises.name,
+          talktofit_id: s.exercises.talktofit_id,
+          media_url: s.exercises.media_url,
           config: configs[s.exercises.id],
           mainLift: mainLifts[s.exercises.id],
           lastLogs: previousLogs[s.exercises.id] || [],
@@ -227,6 +230,7 @@ export default function WorkoutColumn({ userId, userName, soloInstructionMode })
           <SupersetCard
             exercises={supersetExercises}
             userId={userId}
+            animationSex={animationSex}
             onExerciseComplete={handleExerciseComplete}
           />
         ) : soloInstructionMode && !isCardio ? (
@@ -241,11 +245,14 @@ export default function WorkoutColumn({ userId, userName, soloInstructionMode })
               nextExerciseName={nextExercise?.name}
               onExerciseComplete={handleExerciseComplete}
               userId={userId}
+              animationSex={animationSex}
+              showAnimation={false}
             />
             <InstructionPanel
               exercise={currentExercise}
               nextExercise={nextExercise}
               showingNext={showingNextInstruction}
+              animationSex={animationSex}
               onShowNext={() => setShowingNextInstruction(v => !v)}
             />
           </>
@@ -257,6 +264,7 @@ export default function WorkoutColumn({ userId, userName, soloInstructionMode })
             nextExerciseName={nextExercise?.name}
             onExerciseComplete={handleExerciseComplete}
             userId={userId}
+            animationSex={animationSex}
           />
         ) : (
           <ExerciseCard
@@ -268,6 +276,7 @@ export default function WorkoutColumn({ userId, userName, soloInstructionMode })
             nextExerciseName={nextExercise?.name}
             onExerciseComplete={handleExerciseComplete}
             userId={userId}
+            animationSex={animationSex}
           />
         )}
       </div>

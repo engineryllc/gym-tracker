@@ -1,11 +1,14 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../supabase'
 import { DAYS_OF_WEEK, CYCLE_LABELS, roundToNearest5, getMainLiftSets } from '../utils/progression'
+import { loadTalkToFitCatalog } from '../utils/talktofit'
 
 export default function AdminView() {
   const [tab, setTab] = useState('schedule')
   const [users, setUsers] = useState([])
   const [exercises, setExercises] = useState([])
+  const [talktofitCatalog, setTalktofitCatalog] = useState([])
+  const [talktofitCatalogError, setTalktofitCatalogError] = useState('')
   const [selectedUser, setSelectedUser] = useState(null)
   const [selectedDay, setSelectedDay] = useState('Monday')
   const [schedule, setSchedule] = useState([])
@@ -17,6 +20,11 @@ export default function AdminView() {
   const [toast, setToast] = useState(null)
 
   useEffect(() => { loadBase() }, [])
+  useEffect(() => {
+    loadTalkToFitCatalog()
+      .then(setTalktofitCatalog)
+      .catch(() => setTalktofitCatalogError('Could not load the TalktoFit exercise list.'))
+  }, [])
   useEffect(() => { if (selectedUser && selectedDay) loadSchedule() }, [selectedUser, selectedDay])
   useEffect(() => { if (selectedUser) loadWeights() }, [selectedUser])
   useEffect(() => { if (selectedUser) loadMainLifts() }, [selectedUser])
@@ -111,7 +119,11 @@ export default function AdminView() {
   }
 
   async function updateExercise(id, fields) {
-    await supabase.from('exercises').update(fields).eq('id', id)
+    const { error } = await supabase.from('exercises').update(fields).eq('id', id)
+    if (error) {
+      showToast(`Error updating exercise: ${error.message}`, 'error')
+      return
+    }
     setExercises(e => e.map(ex => ex.id === id ? { ...ex, ...fields } : ex))
     showToast('Exercise updated')
   }
@@ -354,6 +366,8 @@ export default function AdminView() {
         {tab === 'exercises' && (
           <ExercisesTab
             exercises={exercises}
+            talktofitCatalog={talktofitCatalog}
+            talktofitCatalogError={talktofitCatalogError}
             onAdd={addExercise}
             onUpdate={updateExercise}
             onDelete={deleteExercise}
@@ -546,7 +560,7 @@ function ScheduleTab({ days, selectedDay, onDayChange, schedule, exercises, conf
   )
 }
 
-function ExercisesTab({ exercises, onAdd, onUpdate, onDelete }) {
+function ExercisesTab({ exercises, talktofitCatalog, talktofitCatalogError, onAdd, onUpdate, onDelete }) {
   const [newName, setNewName] = useState('')
   const [editing, setEditing] = useState(null)
   const [editData, setEditData] = useState({})
@@ -571,7 +585,7 @@ function ExercisesTab({ exercises, onAdd, onUpdate, onDelete }) {
             <div className="exercise-lib-header">
               <div className="exercise-lib-name" onClick={() => {
                 setEditing(editing === ex.id ? null : ex.id)
-                setEditData({ default_tempo: ex.default_tempo, cue_text: ex.cue_text, media_url: ex.media_url })
+                setEditData({ default_tempo: ex.default_tempo, cue_text: ex.cue_text, media_url: ex.media_url, talktofit_id: ex.talktofit_id || '' })
               }}>
                 {ex.name}
               </div>
@@ -591,10 +605,24 @@ function ExercisesTab({ exercises, onAdd, onUpdate, onDelete }) {
                   <label>Media URL</label>
                   <input defaultValue={ex.media_url} onChange={e => setEditData(d => ({ ...d, media_url: e.target.value }))} placeholder="https://…" />
                 </div>
+                <div className="config-row">
+                  <label>TalktoFit 3D Animation</label>
+                  <select
+                    value={editData.talktofit_id ?? ex.talktofit_id ?? ''}
+                    onChange={e => setEditData(d => ({ ...d, talktofit_id: e.target.value }))}
+                    disabled={!talktofitCatalog.length}
+                  >
+                    <option value="">No animation selected</option>
+                    {talktofitCatalog.map(animation => (
+                      <option key={animation.id} value={animation.id}>{animation.name}</option>
+                    ))}
+                  </select>
+                </div>
+                {talktofitCatalogError && <div className="catalog-error">{talktofitCatalogError}</div>}
                 {editData.media_url && (
                   <img src={editData.media_url} alt="preview" className="media-preview" />
                 )}
-                <button className="save-btn" onClick={() => { onUpdate(ex.id, editData); setEditing(null) }}>Save</button>
+                <button className="save-btn" onClick={() => { onUpdate(ex.id, { ...editData, talktofit_id: editData.talktofit_id || null }); setEditing(null) }}>Save</button>
               </div>
             )}
           </div>
