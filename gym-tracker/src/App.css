@@ -49,6 +49,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 .session-day { font-family: var(--font-display); font-size: 14px; font-weight: 600; letter-spacing: 0.3em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px; }
 .session-title { font-family: var(--font-display); font-size: 72px; font-weight: 900; letter-spacing: -0.02em; line-height: 0.9; color: var(--text); margin-bottom: 8px; }
 .session-title span { color: var(--accent); }
+.session-revision { margin-bottom: 12px; color: var(--text-dim); font-size: 10px; letter-spacing: 0.14em; }
 .session-sub { font-family: var(--font-display); font-size: 18px; color: var(--text-muted); margin-bottom: 48px; letter-spacing: 0.1em; }
 .session-buttons { display: flex; gap: 16px; justify-content: center; }
 .session-btn { display: flex; flex-direction: column; align-items: center; padding: 28px 40px; border-radius: 12px; border: 2px solid var(--border); background: var(--surface); transition: all 0.15s ease; min-width: 140px; }
@@ -161,7 +162,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 .instruction-tempo { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
 .instruction-media { flex: 1; display: flex; align-items: center; justify-content: center; background: var(--surface2); min-height: 200px; overflow: hidden; }
 .instruction-img { width: 100%; height: 100%; object-fit: contain; max-height: 280px; }
-.talktofit-animation { position: relative; flex: 1; min-width: 0; min-height: 220px; width: 100%; height: 100%; overflow: hidden; background: #f4f6f8; border-radius: 6px; }
+.talktofit-animation { position: relative; flex: 1; min-width: 0; min-height: 220px; width: 100%; height: 100%; overflow: hidden; background: #30343b; border-radius: 6px; }
 .talktofit-animation.compact { flex: none; height: clamp(180px, 30vh, 280px); min-height: 180px; }
 .talktofit-animation canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .talktofit-play-toggle { position: absolute; right: 12px; bottom: 12px; z-index: 1; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(23,32,43,0.12); border-radius: 50%; background: rgba(255,255,255,0.92); color: #17202b; font-size: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.16); }

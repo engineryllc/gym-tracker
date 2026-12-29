@@ -10,6 +10,7 @@ export default function SessionSelect({ onSelect }) {
         <div className="session-header">
           <div className="session-day">{today}</div>
           <h1 className="session-title">GYM<span>TRACKER</span></h1>
+          <div className="session-revision">REV {import.meta.env.VITE_APP_REVISION}</div>
           <p className="session-sub">Who's training today?</p>
         </div>
         <div className="session-buttons">

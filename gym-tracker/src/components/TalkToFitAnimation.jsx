@@ -22,7 +22,7 @@ export default function TalkToFitAnimation({ exercise, sex = 'male', compact = f
         player = new ExercisePlayer(canvasRef.current, {
           data: TALKTOFIT_DATA_URL,
           accent: 0xe8ff47,
-          background: 0xf4f6f8,
+          background: 0x30343b,
         })
         playerRef.current = player
         await player.load(animationId, sex)
