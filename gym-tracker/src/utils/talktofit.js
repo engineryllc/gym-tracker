@@ -1,10 +1,10 @@
-export const TALKTOFIT_VIEWER_URL = 'https://cihataykas.github.io/talktofit-3d-exercises/'
+export const TALKTOFIT_DATA_URL = 'https://cihataykas.github.io/talktofit-3d-exercises'
 
 let catalogRequest
 
 export function loadTalkToFitCatalog() {
   if (!catalogRequest) {
-    catalogRequest = fetch(`${TALKTOFIT_VIEWER_URL}catalog.json`)
+    catalogRequest = fetch(`${TALKTOFIT_DATA_URL}/catalog.json`)
       .then(response => {
         if (!response.ok) throw new Error(`Catalog request failed (${response.status})`)
         return response.json()

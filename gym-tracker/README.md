@@ -1,5 +1,9 @@
 # React + Vite
 
+## 3D exercise animations
+
+The workout screen uses the web player from [TalktoFit 3D Exercises](https://github.com/cihataykas/talktofit-3d-exercises), based on v2.0.0, with a native responsive canvas and a simplified play/pause control. Only the player source is included; animation data is loaded on demand from the project's GitHub Pages site. The MIT license notice is included in `public/licenses/talktofit-3d-exercises.txt`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
